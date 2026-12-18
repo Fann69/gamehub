@@ -5,7 +5,9 @@ const mysql = require('mysql2/promise');
 const database = require('../config/database');
 const { createActivityLog } = require('./notificationService');
 
-const BACKUP_DIR = path.join(__dirname, '../../database/backups');
+const BACKUP_DIR = process.env.VERCEL
+  ? '/tmp/gamehub-backups'
+  : path.join(__dirname, '../../database/backups');
 
 function ensureBackupDir() {
   fs.mkdirSync(BACKUP_DIR, { recursive: true });

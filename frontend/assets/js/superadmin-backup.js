@@ -97,7 +97,8 @@ document.querySelector('#backups-body').addEventListener('click', async (event) 
 
   if (action === 'download') {
     const token = localStorage.getItem('token');
-    const res = await fetch(`http://localhost:5000/api/admin/backups/${encodeURIComponent(filename)}/download`, {
+    const apiBase = window.API_BASE_URL || '/api';
+    const res = await fetch(`${apiBase}/admin/backups/${encodeURIComponent(filename)}/download`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     if (!res.ok) {
