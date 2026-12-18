@@ -7,3 +7,5 @@ backend/uploads/*
 !backend/uploads/.gitkeep
 database/backups/*
 !database/backups/.gitkeep
+docs/*.html
+docs/*_DRAFT.pdf

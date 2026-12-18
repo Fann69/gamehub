@@ -87,15 +87,41 @@ Basis data **`game_marketplace`** dirancang menggunakan engine **InnoDB** (`utf8
 - **2NF:** Tidak ada ketergantungan parsial pada kunci komposit; setiap entitas memiliki primary key surrogate `id INT UNSIGNED AUTO_INCREMENT` dan relasi unik terdefinisi (`uq_tenant_users_tenant_user`, `uq_cart_items_cart_game`, `uq_wishlists_user_game`, `uq_customer_ewallets_user_provider`).
 - **3NF:** Atribut non-kunci bergantung penuh pada primary key entitasnya masing-masing (misal data toko di `tenants`, kategori di `categories`, profil akun di `users`), dengan pengecualian *snapshot* historis transaksi (`price`, `subtotal`, `package_name_snapshot`) yang memang diperlukan untuk menjaga integritas akuntansi apabila harga katalog berubah di masa depan.
 
-### 3.2 Daftar Entitas (19 Tabel & 2 SQL View)
-1. **Manajemen Akun & Tenant:** `users`, `customer_ewallets`, `tenants`, `tenant_users`
-2. **Katalog & Lisensi Game:** `categories`, `games`, `game_keys`
-3. **Keranjang & Transaksi Game Key:** `carts`, `cart_items`, `orders`, `order_items`, `payments`
-4. **Layanan Top Up Game:** `topup_games`, `topup_packages`, `topup_orders`
-5. **Interaksi & Audit:** `wishlists`, `reviews`, `notifications`, `activity_logs`
-6. **SQL Views:** `v_public_game_catalog` (katalog aktif + harga diskon final), `v_store_sales_summary` (agregasi penjualan lunas per toko).
+### 3.2 Daftar Entitas, Tabel, dan SQL View (19 Tabel + 2 View)
 
-*(Diagram ERD lengkap dan deskripsi kolom tersedia di [SKEMA_DATABASE_GAMEHUB.md](file:///d:/GAMEDIGITAL/database/SKEMA_DATABASE_GAMEHUB.md) dan definisi DDL di [database.sql](file:///d:/GAMEDIGITAL/database/database.sql)).*
+| No | Objek Basis Data | Tipe | Kunci & Relasi Utama | Fungsi |
+|---:|---|---|---|---|
+| 1 | `users` | Tabel | `id` PK, `email` UK | Akun `SUPERADMIN`, `STORE_ADMIN`, dan `CUSTOMER`. |
+| 2 | `customer_ewallets` | Tabel | `id` PK, `user_id` FK (`users`) | Koneksi e-wallet pembeli (`DANA`, `OVO`, `GOPAY`, `SHOPEEPAY`, `LINKAJA`). |
+| 3 | `tenants` | Tabel | `id` PK, `store_slug` UK | Data toko, deskripsi, logo, dan rekening/QRIS/e-wallet toko. |
+| 4 | `tenant_users` | Tabel | `id` PK, `tenant_id` FK, `user_id` FK | Pemetaan admin toko (`STORE_ADMIN`) ke tenant yang dikelolanya. |
+| 5 | `categories` | Tabel | `id` PK, `slug` UK | Kategori game global (`ACTIVE`, `INACTIVE`, `DRAFT`). |
+| 6 | `games` | Tabel | `id` PK, `tenant_id` FK, `category_id` FK | Katalog game digital per toko beserta harga, diskon, dan stok. |
+| 7 | `game_keys` | Tabel | `id` PK, `game_id` FK, `license_key` UK | Stok kunci lisensi digital (`AVAILABLE`, `RESERVED`, `SOLD`). |
+| 8 | `carts` | Tabel | `id` PK, `user_id` FK UK | Satu keranjang belanja aktif untuk setiap pembeli. |
+| 9 | `cart_items` | Tabel | `id` PK, `cart_id` FK, `game_id` FK | Rincian item dan jumlah game di keranjang pembeli. |
+| 10 | `orders` | Tabel | `id` PK, `order_number` UK, `user_id` FK | Header transaksi pemesanan game key pembeli. |
+| 11 | `order_items` | Tabel | `id` PK, `order_id` FK, `tenant_id` FK, `game_id` FK, `game_key_id` FK | Rincian item pesanan, subtotal, dan alokasi `game_key_id`. |
+| 12 | `payments` | Tabel | `id` PK, `order_id` FK, `transaction_id` UK | Bukti metode, channel, konfirmasi bayar, dan status (`PENDING`/`SUCCESS`/`FAILED`). |
+| 13 | `wishlists` | Tabel | `id` PK, `user_id` FK, `game_id` FK | Daftar game favorit pembeli. |
+| 14 | `reviews` | Tabel | `id` PK, `user_id` FK, `game_id` FK, `order_id` FK | Ulasan pembeli terverifikasi (hanya order lunas) beserta moderasi. |
+| 15 | `notifications` | Tabel | `id` PK, `user_id` FK | Notifikasi aktivitas transaksi untuk pembeli, toko, dan superadmin. |
+| 16 | `activity_logs` | Tabel | `id` PK, `user_id` FK | Audit trail aktivitas keamanan, transaksi, e-wallet, backup, dan restore. |
+| 17 | `topup_games` | Tabel | `id` PK, `slug` UK | Master game top up (`Mobile Legends`, `Free Fire`, `Genshin Impact`, dll.). |
+| 18 | `topup_packages` | Tabel | `id` PK, `tenant_id` FK, `topup_game_id` FK | Paket nominal, harga, dan diskon layanan top up milik toko. |
+| 19 | `topup_orders` | Tabel | `id` PK, `order_number` UK, `user_id` FK, `tenant_id` FK, `topup_game_id` FK, `topup_package_id` FK | Transaksi top up (`game_user_id`, `server_id`, metode bayar, referensi kirim). |
+| 20 | `v_public_game_catalog` | SQL View | Join `games`, `tenants`, `categories` | Katalog game aktif beserta harga final setelah diskon untuk tampilan publik. |
+| 21 | `v_store_sales_summary` | SQL View | Agregasi `tenants`, `games`, `order_items`, `orders` | Ringkasan total game, jumlah order lunas, dan omzet per toko. |
+
+### 3.3 Ringkasan Relasi Entitas Utama (ERD)
+- `users (1) ── (N) tenant_users (N) ── (1) tenants` *(relasi admin ke toko multi-tenant)*
+- `users (1) ── (N) customer_ewallets`, `carts (1:1)`, `wishlists`, `notifications`, `activity_logs`
+- `tenants (1) ── (N) games (N) ── (1) categories` dan `games (1) ── (N) game_keys`
+- `users (1) ── (N) orders (1) ── (N) order_items (1) ── (0..1) game_keys` serta `orders (1) ── (N) payments`
+- `topup_games (1) ── (N) topup_packages (N) ── (1) tenants`
+- `topup_packages (1) ── (N) topup_orders` yang terhubung ke `users`, `tenants`, dan `topup_games`
+
+*(Diagram ERD Mermaid lengkap dan deskripsi kolom tersedia di [SKEMA_DATABASE_GAMEHUB.md](file:///d:/GAMEDIGITAL/database/SKEMA_DATABASE_GAMEHUB.md) serta definisi DDL di [database.sql](file:///d:/GAMEDIGITAL/database/database.sql)).*
 
 ---
 
@@ -110,6 +136,13 @@ Aplikasi menerapkan pola **Layered Architecture** pada backend (`routes` → `mi
 - **Pembeli (`CUSTOMER`):** Dashboard Pembeli, Riwayat Pesanan, Riwayat Top Up, Checkout, Pembayaran, Game Library, Game Key, Wishlist, Notifikasi, Toko Pilihan, dan Profil + E-Wallet.
 - **Admin Toko (`STORE_ADMIN`):** Dashboard Toko, Manajemen Game, Manajemen Game Key, Manajemen Top Up Toko (Paket & Order), Order Toko, Moderasi/Daftar Review, dan Profil Toko.
 - **Admin Utama (`SUPERADMIN`):** Dashboard Platform, Manajemen Toko, Pengguna, Kategori, Game Global, Monitoring Top Up, Moderasi Review, Transaksi, Laporan & Ekspor CSV, serta Keamanan & Backup Basis Data.
+
+### 4.3 Modul REST API Backend (`backend/app.js`)
+Backend menyediakan 19 modul route REST API dengan prefix `/api`:
+- **Autentikasi & Tenant:** `authRoutes.js` (`/api/auth/*`), `tenantRoutes.js`, `userRoutes.js`, `categoryRoutes.js`
+- **Katalog & Inventori:** `gameRoutes.js`, `gameKeyRoutes.js`, `topupRoutes.js`
+- **Keranjang, Order & Pembayaran:** `cartRoutes.js`, `checkoutRoutes.js`, `orderRoutes.js`, `paymentRoutes.js`, `customerRoutes.js` *(profil, e-wallet, dan daftar buka toko)*
+- **Interaksi, Analitik & Pemulihan:** `wishlistRoutes.js`, `reviewRoutes.js`, `notificationRoutes.js`, `reportRoutes.js`, `storeDashboardRoutes.js`, `superadminDashboardRoutes.js`, `backupRoutes.js` (`/api/admin/backups/*`)
 
 ---
 
