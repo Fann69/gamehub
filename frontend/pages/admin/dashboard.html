@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Toko | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/superadmin-dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/notification-center.css">
+  <style>
+    .badge { display:inline-block; padding:5px 8px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+    .badge.active { background: rgba(126, 231, 135, 0.15); color: #7ee787; }
+    .badge.inactive { background: rgba(255, 158, 103, 0.15); color: #ff9e67; }
+    .badge.available { background: rgba(101, 230, 210, 0.15); color: #65e6d2; }
+    .badge.reserved { background: rgba(167, 139, 250, 0.15); color: #a78bfa; }
+    .badge.sold { background: rgba(247, 143, 179, 0.15); color: #f78fb3; }
+    .badge.pending { background: rgba(255, 209, 102, 0.15); color: #ffd166; }
+    .badge.paid { background: rgba(126, 231, 135, 0.15); color: #7ee787; }
+    .badge.failed { background: rgba(255, 154, 154, 0.15); color: #ff9a9a; }
+    .badge.completed { background: rgba(126, 231, 135, 0.15); color: #7ee787; }
+    .badge.cancelled { background: rgba(255, 158, 103, 0.15); color: #ff9e67; }
+    .empty-state { padding: 18px; color: var(--muted); text-align: center; }
+    code { color: var(--cyan); }
+    #sales-chart { display: block; width: 100%; height: 100%; }
+    #chart-empty.hidden, .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span> GameHub</a>
+        <p class="sidebar-label">STORE ADMIN</p>
+      </div>
+      <nav class="side-nav" aria-label="Navigasi store admin">
+        <a class="active" href="dashboard.html"><span>▦</span> Dashboard</a>
+        <a href="games.html"><span>◉</span> Game Toko</a>
+        <a href="game-keys.html"><span>▤</span> Game Key</a>
+        <a href="topup.html"><span>⚡</span> Top Up Toko</a>
+        <a href="orders.html"><span>↗</span> Transaksi</a>
+        <a href="reviews.html"><span>★</span> Review</a>
+        <a href="store-profile.html"><span>⚙</span> Profil Toko</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-link" type="button" onclick="logout()"><span>↪</span> Logout</button>
+        <small>ADMIN TOKO<br>Kelola toko Anda</small>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu">☰</button>
+        <div>
+          <small class="breadcrumb">Workspace / Dashboard</small>
+          <h1>Dashboard Admin Toko</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px"><div style="position:relative"><button class="notification-bell" data-notification-toggle type="button">🔔 <span data-notification-count class="notification-badge" hidden>0</span></button><div id="notification-dropdown" class="notification-dropdown" hidden><h3>Notifikasi</h3><div id="notification-dropdown-list"></div><a href="notifications.html">Lihat semua</a></div></div><div class="profile">
+          <span class="avatar" id="avatar">A</span>
+          <div>
+            <strong id="user-name">-</strong>
+            <small id="store-name">Toko Saya</small>
+          </div>
+        </div></div>
+      </header>
+
+      <main class="content">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h2>Ringkasan toko <span id="store-label">Anda</span></h2>
+            <p class="muted">Pantau performa penjualan, stok, dan transaksi toko Anda.</p>
+          </div>
+          <div class="period-control">
+            <label for="period">Periode</label>
+            <select id="period">
+              <option value="all">Semua</option>
+              <option value="today">Hari Ini</option>
+              <option value="7d">7 Hari Terakhir</option>
+              <option value="30d">30 Hari Terakhir</option>
+            </select>
+          </div>
+        </section>
+
+        <div id="dashboard-message" class="dashboard-message" role="status"></div>
+
+        <section class="stats-grid" aria-label="Statistik toko">
+          <article class="stat-card accent-blue"><span class="stat-icon">◉</span><div><small>Total Game</small><strong id="total-games">0</strong></div></article>
+          <article class="stat-card accent-violet"><span class="stat-icon">▤</span><div><small>Total Key</small><strong id="total-keys">0</strong></div></article>
+          <article class="stat-card accent-cyan"><span class="stat-icon">✓</span><div><small>Key Tersedia</small><strong id="available-keys">0</strong></div></article>
+          <article class="stat-card accent-green"><span class="stat-icon">⏳</span><div><small>Key Terjual</small><strong id="sold-keys">0</strong></div></article>
+          <article class="stat-card accent-lime"><span class="stat-icon">↗</span><div><small>Total Pesanan</small><strong id="total-orders">0</strong></div></article>
+          <article class="stat-card accent-gold"><span class="stat-icon">Rp</span><div><small>Pendapatan</small><strong id="total-revenue">Rp 0</strong></div></article>
+          <article class="stat-card accent-orange"><span class="stat-icon">✓</span><div><small>Order Lunas</small><strong id="paid-orders">0</strong></div></article>
+          <article class="stat-card accent-pink"><span class="stat-icon">✕</span><div><small>Pending/Failed</small><strong id="pending-orders">0</strong></div></article>
+        </section>
+
+        <section class="dashboard-grid main-grid">
+          <article class="panel sales-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">PERFORMANCE</p>
+                <h3>Penjualan Toko</h3>
+              </div>
+              <div class="legend">
+                <span><i class="legend-dot revenue"></i>Pendapatan</span>
+                <span><i class="legend-dot orders"></i>Pesanan</span>
+              </div>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="sales-chart" aria-label="Grafik penjualan toko"></canvas>
+              <div id="chart-empty" class="empty-state hidden">Belum ada penjualan pada periode ini.</div>
+            </div>
+          </article>
+
+          <article class="panel top-games-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">TOP 5</p>
+                <h3>Game Terlaris</h3>
+              </div>
+            </div>
+            <div id="top-games" class="rank-list"><div class="loading">Memuat data...</div></div>
+          </article>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">INVENTORY</p>
+              <h3>Inventaris Game</h3>
+            </div>
+            <a class="text-link" href="game-keys.html">Kelola key &rarr;</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Game</th>
+                  <th>Status</th>
+                  <th>Stock</th>
+                  <th>Available</th>
+                  <th>Reserved</th>
+                  <th>Sold</th>
+                  <th>Terjual</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-body">
+                <tr><td colspan="7" class="loading">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ACTIVITY</p>
+              <h3>Pesanan Terbaru</h3>
+            </div>
+            <a class="text-link" href="orders.html">Lihat semua &rarr;</a>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Pembayaran</th>
+                  <th>Status</th>
+                  <th>Tanggal</th>
+                </tr>
+              </thead>
+              <tbody id="recent-orders">
+                <tr><td colspan="6" class="loading">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/notifications.js"></script>
+  <script src="../../assets/js/store-dashboard.js"></script>
+</body>
+</html>

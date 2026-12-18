@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Saya | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/customer-portal.css">
+  <link rel="stylesheet" href="../../assets/css/marketplace-menus.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="../public/games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-nav-link" href="../public/topup.html">⚡ Top Up</a>
+          <div id="header-seller-slot"></div>
+          <div id="header-account-slot"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="sidebar-kicker">RUANG PEMBELI</p>
+        <nav class="nav" aria-label="Menu customer">
+          <a href="dashboard.html">▦ Dashboard</a>
+          <a href="../public/topup.html">⚡ Top Up Game</a>
+          <a href="topup-orders.html">🧾 Riwayat Top Up</a>
+          <a href="stores.html">🏬 Toko Pilihan</a>
+          <a href="../public/cart.html">🛒 Keranjang <span class="cart-pill" id="cart-count">0</span></a>
+          <a href="wishlist.html">♡ Wishlist</a>
+          <a href="orders.html">📦 Pesanan Saya</a>
+          <a class="active" href="game-library.html">🎮 Game Saya</a>
+          <a href="game-keys.html">🔑 Game Key</a>
+          <a href="profile.html">👤 Profil</a>
+          <a href="#" onclick="logout(); return false;">↪ Logout</a>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <div>
+            <p class="subtext">GAME LIBRARY</p>
+            <h1>Game Saya</h1>
+            <p class="lede">Daftar game digital yang sudah kamu miliki dan siap dimainkan.</p>
+          </div>
+          <a class="button" href="game-keys.html">🔑 Lihat Game Key</a>
+        </header>
+
+        <section class="card">
+          <div id="library-list" class="game-list"><p class="empty">Memuat library game...</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/marketplace-header.js"></script>
+  <script src="../../assets/js/customer-library.js"></script>
+</body>
+</html>

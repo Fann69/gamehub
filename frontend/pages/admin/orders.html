@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Toko | GameHub</title>
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#0d1320; color:#edf2ff; }
+    .page { max-width:1100px; margin:0 auto; padding:42px 24px 80px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:24px; }
+    .panel { background:#131d2b; border:1px solid #243041; border-radius:12px; padding:18px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:12px 10px; border-bottom:1px solid #243041; }
+    .badge { padding:5px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+    .badge.pending { background:#f59e0b33; color:#f8d38b; }
+    .badge.completed { background:#22c55e33; color:#86efac; }
+    .badge.processing { background:#60a5fa33; color:#93c5fd; }
+    .badge.cancelled { background:#f8717133; color:#fca5a5; }
+    .badge.unpaid { background:#f59e0b33; color:#f8d38b; }
+    .badge.paid { background:#22c55e33; color:#86efac; }
+    .badge.failed { background:#f8717133; color:#fca5a5; }
+    .button { display:inline-block; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:700; }
+    .button.secondary { background:transparent; border:1px solid #40506a; color:#edf2ff; }
+    .confirm-payment, .reject-payment { margin:4px 0 4px 6px; border:0; cursor:pointer; font:inherit; }
+    .confirm-payment { background:#5eead4; color:#071421; }
+    .reject-payment { background:#f87171; color:#071421; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <div>
+        <p class="subtext">TRANSAKSI</p>
+        <h1>Order Toko</h1>
+      </div>
+      <a class="button secondary" href="dashboard.html">Kembali ke Dashboard</a>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Pembayaran</th>
+            <th>Tanggal</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody id="store-orders-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/store-orders.js?v=payment-admin"></script>
+</body>
+</html>

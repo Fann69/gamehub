@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Monitoring Top Up | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/games.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span> GameHub</a>
+        <p class="sidebar-label">GAME MARKETPLACE</p>
+      </div>
+      <nav class="side-nav" aria-label="Navigasi superadmin">
+        <a href="dashboard.html"><span>▦</span> Dashboard</a>
+        <a href="tenants.html"><span>▣</span> Toko</a>
+        <a href="users.html"><span>♙</span> Pengguna</a>
+        <a href="categories.html"><span>◈</span> Kategori</a>
+        <a href="games.html"><span>◉</span> Game</a>
+        <a class="active" href="topup.html"><span>⚡</span> Top Up</a>
+        <a href="reviews.html"><span>★</span> Review</a>
+        <a href="orders.html"><span>↗</span> Transaksi</a>
+        <a href="reports.html"><span>▤</span> Laporan</a>
+        <a href="security-backup.html"><span>🛡</span> Keamanan &amp; Backup</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-link" type="button" onclick="logout()"><span>↪</span> Logout</button>
+        <small>SUPERADMIN<br>Platform control center</small>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button">☰</button>
+        <div>
+          <small class="breadcrumb">Workspace / Top Up Game</small>
+          <h1>Monitoring Top Up Game</h1>
+        </div>
+        <div class="profile">
+          <span class="avatar" id="avatar">S</span>
+          <div><strong id="user-name">-</strong><small>Superadmin</small></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">GLOBAL TOP UP</p>
+            <h2>Transaksi Top Up Lintas Toko</h2>
+            <p class="muted">Pantau seluruh order top up game digital dari berbagai toko.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Daftar Order Top Up</h3>
+            <span class="result" id="orders-count">0 order</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Toko</th>
+                  <th>Game &amp; Paket</th>
+                  <th>Target Akun</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-topup-body">
+                <tr><td colspan="7" class="loading">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/superadmin-topup.js"></script>
+</body>
+</html>

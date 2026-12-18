@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Top Up Game Instan | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/public-marketplace.css">
+  <link rel="stylesheet" href="../../assets/css/topup.css">
+  <link rel="stylesheet" href="../../assets/css/marketplace-menus.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="trust-rating">
+          <span class="rating-label">Terpercaya</span>
+          <span>4.9 / 5</span>
+          <span class="rating-stars">★★★★★</span>
+          <span>Top Up Instan Multi-Toko · Trade Guard</span>
+        </div>
+        <div class="utility-links">
+          <a href="../../index.html">Beranda</a>
+          <a href="games.html">Katalog Game</a>
+          <a href="../customer/topup-orders.html">Riwayat Top Up</a>
+          <span class="locale-pill">ID · IDR</span>
+        </div>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <div class="header-search">
+          <input id="topup-game-search" type="search" placeholder="Cari game untuk Top Up (Mobile Legends, Free Fire, Genshin, Valorant)...">
+          <button class="enter-btn" id="topup-search-btn" type="button">CARI</button>
+        </div>
+        <div class="header-actions">
+          <a class="cart-btn" href="games.html">🎮 <span class="cart-text">Katalog</span></a>
+          <a class="cart-btn" href="cart.html">🛒 <span class="cart-text">Keranjang</span> <span class="cart-badge" id="cart-count">0</span></a>
+          <a class="login-btn" id="header-auth-btn" href="../auth/login.html">Masuk</a>
+        </div>
+      </div>
+    </div>
+    <nav class="category-bar" aria-label="Navigasi">
+      <div class="container category-links">
+        <a class="active" href="topup.html">⚡ Top Up Game</a>
+        <a href="games.html">Game Key</a>
+        <a href="../customer/stores.html">Toko Pilihan</a>
+        <a href="../customer/topup-orders.html">Riwayat Top Up Saya</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="topup-shell">
+    <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+      <a href="../../index.html">Beranda</a>
+      <span>/</span>
+      <span>Top Up Game</span>
+      <span>/</span>
+      <strong id="breadcrumb-game-name">Pilih Game</strong>
+    </nav>
+
+    <section class="topup-explorer-card">
+      <div class="explorer-head">
+        <div class="explorer-title">
+          <img class="explorer-diamond" src="../../assets/images/topup/topup-diamond.svg" alt="Top Up Game">
+          <div>
+            <strong>Top Up Game</strong>
+            <small>Pilih game yang ingin kamu top up</small>
+          </div>
+        </div>
+        <div class="explorer-search">
+          <span>🔍</span>
+          <input id="explorer-search-input" type="search" placeholder="Cari Nama Game Top Up...">
+        </div>
+      </div>
+      <div class="alpha-bar" id="alpha-bar" aria-label="Filter huruf"></div>
+      <div class="topup-game-strip" id="topup-game-strip">
+        <div class="loading">Memuat daftar game top up...</div>
+      </div>
+    </section>
+
+    <div class="topup-layout">
+      <div class="topup-main">
+        <section class="step-card game-banner-card" id="game-banner">
+          <div class="game-banner-icon" id="game-banner-icon">⚡</div>
+          <div class="game-banner-info">
+            <h1 id="game-title">Pilih Game Top Up</h1>
+            <div class="game-banner-meta">
+              <span class="banner-badge">⚡ Proses Instan 1-5 Menit</span>
+              <span class="banner-badge">🛡️ Garansi Trade Guard</span>
+              <span id="game-publisher-currency">-</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-head">
+            <div class="step-title">
+              <span class="step-num">1</span>
+              <h2>Masukkan Data Akun Game</h2>
+            </div>
+          </div>
+          <div class="account-grid">
+            <div class="field-group">
+              <label for="game-user-id" id="user-id-label">User ID</label>
+              <input id="game-user-id" type="text" maxlength="120" placeholder="Masukkan ID akun game kamu" required>
+            </div>
+            <div class="field-group" id="server-field-group">
+              <label for="server-id-input" id="server-id-label">Zone / Server</label>
+              <input id="server-id-input" type="text" maxlength="120" placeholder="Masukkan Zone / Server">
+              <select id="server-id-select" hidden></select>
+            </div>
+            <div class="field-group full">
+              <label for="nickname-note">Nickname / Catatan (Opsional)</label>
+              <input id="nickname-note" type="text" maxlength="120" placeholder="Contoh: Nickname akun untuk verifikasi toko">
+            </div>
+          </div>
+          <div class="field-hint" id="account-instructions">
+            Pastikan User ID dan Server sudah benar sebelum melakukan pembayaran.
+          </div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-head">
+            <div class="step-title">
+              <span class="step-num">2</span>
+              <h2>Pilih Nominal &amp; Toko</h2>
+            </div>
+            <select class="store-filter-select" id="store-filter">
+              <option value="">Semua Toko</option>
+            </select>
+          </div>
+          <div class="package-grid" id="package-grid">
+            <div class="loading">Memuat nominal top up...</div>
+          </div>
+        </section>
+
+        <section class="step-card">
+          <div class="step-head">
+            <div class="step-title">
+              <span class="step-num">3</span>
+              <h2>Pilih Metode Pembayaran</h2>
+            </div>
+          </div>
+          <div class="payment-methods" id="payment-methods">
+            <label class="method-card selected">
+              <input type="radio" name="payment_method" value="QRIS" checked>
+              <strong>QRIS</strong>
+              <small>Scan QR semua e-wallet &amp; m-banking</small>
+            </label>
+            <label class="method-card">
+              <input type="radio" name="payment_method" value="BANK_TRANSFER">
+              <strong>Bank Transfer</strong>
+              <small>BCA, BRI, BNI, Mandiri</small>
+            </label>
+            <label class="method-card">
+              <input type="radio" name="payment_method" value="E_WALLET">
+              <strong>E-Wallet</strong>
+              <small>GoPay, OVO, DANA, ShopeePay, LinkAja</small>
+            </label>
+          </div>
+
+          <div class="channel-row">
+            <label style="font-size:12.5px;font-weight:700">Pilih Channel Pembayaran</label>
+            <div class="channel-chips" id="channel-chips"></div>
+          </div>
+
+          <div class="destination-box" id="payment-destination">
+            Pilih nominal top up dan metode pembayaran untuk melihat tujuan pembayaran toko.
+          </div>
+        </section>
+      </div>
+
+      <aside class="summary-sidebar">
+        <section class="summary-box">
+          <h2>Ringkasan Top Up</h2>
+          <div class="summary-line"><span>Game</span><strong id="sum-game">-</strong></div>
+          <div class="summary-line"><span>ID Akun</span><strong id="sum-account">-</strong></div>
+          <div class="summary-line"><span>Nominal</span><strong id="sum-package">Belum dipilih</strong></div>
+          <div class="summary-line"><span>Toko</span><strong id="sum-store">-</strong></div>
+          <div class="summary-line"><span>Pembayaran</span><strong id="sum-payment">QRIS · QRIS</strong></div>
+          <div class="summary-total">
+            <span>Total Bayar</span>
+            <strong id="sum-total">Rp 0</strong>
+          </div>
+          <button class="submit-topup-btn" id="submit-topup-btn" type="button">⚡ Beli &amp; Top Up Sekarang</button>
+          <div class="topup-notice" id="topup-notice"></div>
+        </section>
+
+        <section class="order-receipt-card" id="order-receipt" hidden>
+          <h3>✓ Order Top Up Dibuat!</h3>
+          <p id="receipt-desc" style="margin:0;font-size:13px;color:#334155;line-height:1.55"></p>
+          <div class="receipt-actions">
+            <button class="button button-primary" id="confirm-paid-btn" type="button">Saya Sudah Melakukan Pembayaran</button>
+            <a class="button" href="../customer/topup-orders.html">Buka Riwayat Top Up Saya →</a>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/topup.js"></script>
+  <script src="../../assets/js/marketplace-header.js"></script>
+</body>
+</html>

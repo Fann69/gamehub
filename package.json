@@ -1,0 +1,45 @@
+{
+  "name": "game-marketplace",
+  "version": "1.0.0",
+  "description": "Fondasi Sistem Informasi Penjualan Game Online Berbasis Multi-Tenant",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "db:backup": "node database/backup.js",
+    "db:restore": "node database/restore.js",
+    "test": "node test/run-all-tests.js",
+    "test:security": "node test/security.test.js",
+    "test:dashboard": "node test/superadmin-dashboard.test.js",
+    "test:users": "node test/user-management.test.js",
+    "test:categories": "node test/category-management.test.js",
+    "test:games": "node test/game-management.test.js",
+    "test:game-keys": "node test/game-key-management.test.js",
+    "test:cart": "node test/cart-management.test.js",
+    "test:checkout": "node test/checkout-order-management.test.js",
+    "test:payment": "node test/payment-management.test.js",
+    "test:topup": "node test/topup-management.test.js",
+    "test:seller": "node test/seller-onboarding.test.js",
+    "test:ewallet": "node test/customer-ewallet.test.js",
+    "test:backup": "node test/backup-recovery.test.js"
+  },
+  "keywords": [
+    "game-marketplace",
+    "nodejs",
+    "express",
+    "mysql"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.11.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

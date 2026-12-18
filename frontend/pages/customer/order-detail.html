@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Pesanan | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/customer-portal.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="../public/games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-nav-link" href="orders.html">Pesanan Saya</a>
+          <a class="header-nav-link" href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="topbar" style="margin-bottom:18px">
+      <div>
+        <p class="subtext">DETAIL ORDER</p>
+        <h1>Ringkasan Pesanan</h1>
+      </div>
+      <a class="button secondary" href="orders.html">&larr; Kembali ke Pesanan</a>
+    </div>
+    <div id="detail-panel" class="panel">Memuat detail pesanan...</div>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/order-detail.js"></script>
+</body>
+</html>

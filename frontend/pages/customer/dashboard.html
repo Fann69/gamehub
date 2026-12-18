@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Pembeli | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/customer-portal.css">
+  <link rel="stylesheet" href="../../assets/css/marketplace-menus.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="trust-rating">
+          <span class="rating-label">Terpercaya</span>
+          <span>4.9 / 5</span>
+          <span class="rating-stars">★★★★★</span>
+          <span>Ruang Pembeli · Dilindungi Trade Guard</span>
+        </div>
+        <div class="utility-links">
+          <a href="../../index.html">Beranda</a>
+          <a href="../public/topup.html">⚡ Top Up Game</a>
+          <a href="../public/games.html">Katalog Game</a>
+          <a href="../public/berjualan.html">Berjualan di GameHub</a>
+          <span class="locale-pill">ID · IDR</span>
+        </div>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="../public/games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Diamond, Publisher, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-nav-link" href="../public/cart.html">🛒 <span id="header-cart-badge">0</span></a>
+          <div id="header-seller-slot"></div>
+          <div id="header-account-slot"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="layout">
+      <aside class="sidebar">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span> GameHub</a>
+        <p class="sidebar-kicker">RUANG PEMBELI</p>
+        <nav class="nav" aria-label="Menu customer">
+          <a class="active" href="dashboard.html">▦ Dashboard</a>
+          <a href="../public/topup.html">⚡ Top Up Game</a>
+          <a href="topup-orders.html">🧾 Riwayat Top Up</a>
+          <a href="stores.html">🏬 Toko Pilihan</a>
+          <a href="../public/cart.html">🛒 Keranjang <span class="cart-pill" id="cart-count">0</span></a>
+          <a href="wishlist.html">♡ Produk Favorit <span class="cart-pill" id="wishlist-count">0</span></a>
+          <a href="orders.html">📦 Pesanan Saya</a>
+          <a href="game-library.html">🎮 Game Saya</a>
+          <a href="game-keys.html">🔑 Game Key</a>
+          <a href="profile.html">⚙ Pengaturan</a>
+          <a href="../public/berjualan.html">🏪 Mulai Jualan</a>
+          <a href="#" onclick="logout(); return false;">↪ Keluar</a>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <div>
+            <p class="subtext">RUANG PEMBELI</p>
+            <h1>Halo, <span id="customer-name">Player</span></h1>
+            <p class="lede">Pantau riwayat pembelian, top up instan, game key, dan mulai buka toko digitalmu di GameHub.</p>
+          </div>
+          <div class="topbar-actions">
+            <div style="position:relative">
+              <button class="notification-bell" data-notification-toggle type="button">🔔 <span data-notification-count class="notification-badge" hidden>0</span></button>
+              <div id="notification-dropdown" class="notification-dropdown" hidden>
+                <h3>Notifikasi</h3>
+                <div id="notification-dropdown-list"></div>
+                <a href="notifications.html">Lihat semua notifikasi →</a>
+              </div>
+            </div>
+            <a class="button secondary" href="../public/topup.html">⚡ Top Up Game</a>
+            <a class="button" href="orders.html">Buka Pesanan</a>
+          </div>
+        </header>
+
+        <section class="seller-promo-banner">
+          <div class="seller-promo-left">
+            <div class="seller-promo-icon" aria-hidden="true">🏪</div>
+            <div>
+              <h2>Yuk mulai jualan dan jadi Juragan Digital!</h2>
+              <p>Jual Game Key, Top Up Diamond, &amp; Voucher di marketplace khusus produk digital dengan transaksi aman &amp; pengiriman instan.</p>
+            </div>
+          </div>
+          <a class="seller-promo-btn" href="../public/berjualan.html">Daftar Jadi Penjual →</a>
+        </section>
+
+        <section class="purchase-status-card">
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h2 style="margin:0;">Riwayat Pembelian</h2>
+              <a class="small-link" href="orders.html">Lihat Semua &raquo;</a>
+            </div>
+            <div class="purchase-steps">
+              <a class="purchase-step-box" href="orders.html?filter=unpaid">
+                <span class="ico">💳</span>
+                <strong id="step-unpaid-count">0</strong>
+                <small>Menunggu Pembayaran</small>
+              </a>
+              <a class="purchase-step-box" href="orders.html?filter=processing">
+                <span class="ico">⏳</span>
+                <strong id="step-processing-count">0</strong>
+                <small>Menunggu Dikirim</small>
+              </a>
+              <a class="purchase-step-box" href="topup-orders.html">
+                <span class="ico">⚡</span>
+                <strong id="step-topup-count">0</strong>
+                <small>Transaksi Top Up</small>
+              </a>
+              <a class="purchase-step-box" href="orders.html?filter=completed">
+                <span class="ico">✅</span>
+                <strong id="step-completed-count">0</strong>
+                <small>Selesai</small>
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h2 style="margin:0;">Dompet &amp; Pembayaran E-Wallet</h2>
+              <a class="small-link" href="profile.html#ewallet-section">Kelola E-Wallet</a>
+            </div>
+            <div class="wallet-connect-grid" id="dashboard-wallet-grid">
+              <div class="wallet-box" id="dash-wallet-dana">
+                <span class="wallet-brand-pill dana">DANA</span>
+                <strong id="dash-dana-status">Belum terhubung</strong>
+                <button type="button" class="wallet-mini-btn" data-open-wallet="DANA" id="dash-dana-btn">Hubungkan</button>
+              </div>
+              <div class="wallet-box" id="dash-wallet-ovo">
+                <span class="wallet-brand-pill ovo">OVO</span>
+                <strong id="dash-ovo-status">Belum terhubung</strong>
+                <button type="button" class="wallet-mini-btn" data-open-wallet="OVO" id="dash-ovo-btn">Hubungkan</button>
+              </div>
+              <div class="wallet-box">
+                <small>Total Belanja</small>
+                <strong id="wallet-spent" style="margin-top:8px">Rp 0</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="stats-grid" id="summary-cards">
+          <article class="card stat-card"><span class="stat-label">Semua Pesanan</span><span class="stat-value" id="total-orders">0</span></article>
+          <article class="card stat-card"><span class="stat-label">Pesanan Selesai</span><span class="stat-value" id="completed-orders">0</span></article>
+          <article class="card stat-card"><span class="stat-label">Total Dibelanjakan</span><span class="stat-value" id="total-spent">Rp 0</span></article>
+          <article class="card stat-card"><span class="stat-label">Game di Library</span><span class="stat-value" id="owned-games">0</span></article>
+          <article class="card stat-card"><span class="stat-label">Game Key Tersimpan</span><span class="stat-value" id="owned-keys">0</span></article>
+          <article class="card stat-card"><span class="stat-label">Produk Favorit</span><span class="stat-value" id="wishlist-total">0</span></article>
+        </section>
+
+        <section class="panel-grid">
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h2 style="margin:0;">Pesanan Terakhir</h2>
+              <a class="small-link" href="orders.html">Lihat semua →</a>
+            </div>
+            <div id="recent-orders"><p class="empty">Memuat pesanan...</p></div>
+          </article>
+
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h2 style="margin:0;">Produk Favorit Terbaru</h2>
+              <a class="small-link" href="wishlist.html">Lihat semua →</a>
+            </div>
+            <div id="recent-wishlist"><p class="empty">Memuat wishlist...</p></div>
+          </article>
+
+          <article class="card" style="grid-column:1 / -1">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h2 style="margin:0;">Baru Kamu Beli</h2>
+              <a class="small-link" href="game-library.html">Buka Game Saya →</a>
+            </div>
+            <div id="recent-library"><p class="empty">Memuat game yang dimiliki...</p></div>
+          </article>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/notifications.js"></script>
+  <script src="../../assets/js/marketplace-header.js"></script>
+  <script src="../../assets/js/customer-dashboard.js"></script>
+</body>
+</html>

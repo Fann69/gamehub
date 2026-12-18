@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Keranjang | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/public-marketplace.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="cart-btn" href="games.html">Jelajahi Game</a>
+          <a class="login-btn" href="../customer/dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-shell">
+    <header class="cart-header">
+      <div>
+        <p class="eyebrow">KERANJANG MARKETPLACE</p>
+        <h1>Keranjang Belanja</h1>
+        <p>Game dari berbagai toko tetap tersusun rapi dalam satu keranjang.</p>
+      </div>
+      <button class="button" id="clear-cart">Kosongkan Keranjang</button>
+    </header>
+
+    <div id="cart-message" class="cart-message"></div>
+    <div id="cart-loading" class="cart-loading">Memuat keranjang...</div>
+
+    <div id="cart-content" class="cart-grid hidden">
+      <section id="cart-items"></section>
+      <aside class="summary-card">
+        <h2>Ringkasan</h2>
+        <div class="summary-row"><span>Total Item</span><strong id="total-items">0</strong></div>
+        <div class="summary-row"><span>Subtotal</span><strong id="subtotal">Rp 0</strong></div>
+        <div class="summary-row"><span>Diskon</span><strong id="discount">Rp 0</strong></div>
+        <div class="summary-row total"><span>Total</span><strong id="total">Rp 0</strong></div>
+        <button class="button button-primary" id="checkout-button">Lanjut ke Checkout</button>
+      </aside>
+    </div>
+
+    <section id="empty-cart" class="empty-cart hidden">
+      <h2>Keranjang masih kosong.</h2>
+      <p>Yuk cari game favoritmu di katalog GameHub.</p>
+      <a class="button button-primary" href="games.html">Jelajahi Game</a>
+    </section>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Notifikasi | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/customer-portal.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="../public/games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-nav-link" href="../public/topup.html">⚡ Top Up</a>
+          <a class="header-nav-link" href="dashboard.html">Dashboard</a>
+          <button class="header-logout-btn" type="button" onclick="logout()">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="notification-page">
+    <section class="notification-shell">
+      <header class="notification-head">
+        <div>
+          <p class="eyebrow">PUSAT NOTIFIKASI</p>
+          <h1>Notifikasi</h1>
+        </div>
+        <div class="notification-actions">
+          <button class="button" id="mark-all-read" type="button">Tandai semua dibaca</button>
+          <a class="button secondary" href="dashboard.html">Kembali ke Dashboard</a>
+        </div>
+      </header>
+      <section id="notifications-list" class="notification-list"></section>
+      <div class="pagination">
+        <button class="button secondary" id="previous-notifications" type="button">Sebelumnya</button>
+        <span id="notification-page-label">Halaman 1</span>
+        <button class="button secondary" id="next-notifications" type="button">Berikutnya</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/notifications.js"></script>
+</body>
+</html>

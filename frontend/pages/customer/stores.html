@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toko Pilihan | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/customer-portal.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="trust-rating">
+          <span class="rating-label">Terpercaya</span>
+          <span>4.9 / 5</span>
+          <span class="rating-stars">★★★★★</span>
+          <span>Partner Toko Terverifikasi</span>
+        </div>
+        <div class="utility-links">
+          <a href="../../index.html">Beranda</a>
+          <a href="../public/topup.html">⚡ Top Up Game</a>
+          <a href="../public/games.html">Katalog Game</a>
+          <span class="locale-pill">ID · IDR</span>
+        </div>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="../public/games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-nav-link" href="../public/topup.html">⚡ Top Up</a>
+          <a class="header-nav-link" href="../public/games.html">Katalog</a>
+          <a class="header-nav-link" href="dashboard.html">Akun Saya</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="topbar" style="margin-bottom:20px">
+      <div>
+        <p class="eyebrow">MARKETPLACE MULTI-TENANT</p>
+        <h1>Toko Pilihan Terverifikasi</h1>
+        <p class="lede">Jelajahi toko resmi di GameHub untuk membeli game key digital dan layanan top up.</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="button secondary" href="../public/topup.html">⚡ Top Up Game</a>
+        <a class="button" href="../public/games.html">Lihat Semua Game</a>
+      </div>
+    </div>
+
+    <section class="store-grid" id="public-store-list">
+      <p class="empty">Memuat toko aktif...</p>
+    </section>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/tenantPages.js"></script>
+</body>
+</html>

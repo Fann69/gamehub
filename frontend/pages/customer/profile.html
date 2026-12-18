@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Pembeli | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/customer-portal.css">
+  <link rel="stylesheet" href="../../assets/css/marketplace-menus.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="../public/games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-nav-link" href="../public/topup.html">⚡ Top Up</a>
+          <div id="header-seller-slot"></div>
+          <div id="header-account-slot"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="sidebar-kicker">RUANG PEMBELI</p>
+        <nav class="nav" aria-label="Menu customer">
+          <a href="dashboard.html">▦ Dashboard</a>
+          <a href="../public/topup.html">⚡ Top Up Game</a>
+          <a href="topup-orders.html">🧾 Riwayat Top Up</a>
+          <a href="stores.html">🏬 Toko Pilihan</a>
+          <a href="../public/cart.html">🛒 Keranjang <span class="cart-pill" id="cart-count">0</span></a>
+          <a href="wishlist.html">♡ Wishlist</a>
+          <a href="orders.html">📦 Pesanan Saya</a>
+          <a href="game-library.html">🎮 Game Saya</a>
+          <a href="game-keys.html">🔑 Game Key</a>
+          <a class="active" href="profile.html">👤 Profil</a>
+          <a href="#" onclick="logout(); return false;">↪ Logout</a>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <header class="topbar">
+          <div>
+            <p class="subtext">PENGATURAN AKUN</p>
+            <h1>Profil Saya</h1>
+            <p class="lede">Kelola informasi akun dan nomor telepon untuk kelancaran checkout.</p>
+          </div>
+          <a class="button secondary" href="dashboard.html">Kembali ke Dashboard</a>
+        </header>
+
+        <section class="card">
+          <form id="profile-form" autocomplete="off">
+            <div class="grid">
+              <div>
+                <label>Nama Lengkap
+                  <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label>Email
+                  <input type="email" name="email" autocomplete="email" readonly>
+                </label>
+              </div>
+              <div>
+                <label>No. Telepon
+                  <input type="tel" name="phone" autocomplete="tel" placeholder="08xxxxxxxxxx">
+                </label>
+                <label>Role
+                  <input type="text" name="role" autocomplete="off" readonly>
+                </label>
+              </div>
+            </div>
+            <button class="button" type="submit">Simpan Perubahan Profil</button>
+            <div id="profile-message" class="message"></div>
+          </form>
+        </section>
+
+        <section class="card" id="ewallet-section">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;">Dompet Digital Terhubung (E-Wallet)</h2>
+              <p class="lede" style="margin-top:4px">Hubungkan akun DANA &amp; OVO untuk mempercepat pembayaran Top Up maupun Game Key.</p>
+            </div>
+            <button class="button secondary" type="button" data-open-wallet="DANA">+ Tambah E-Wallet Lain</button>
+          </div>
+          <div id="profile-ewallets-grid" class="ewallet-cards-grid">
+            <p class="empty">Memuat data e-wallet...</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/marketplace-header.js"></script>
+  <script src="../../assets/js/customer-profile.js"></script>
+</body>
+</html>

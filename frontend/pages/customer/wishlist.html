@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wishlist Saya | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/customer-portal.css">
+  <link rel="stylesheet" href="../../assets/css/marketplace-menus.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="../public/games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-nav-link" href="../public/topup.html">⚡ Top Up</a>
+          <div id="header-seller-slot"></div>
+          <div id="header-account-slot"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="layout">
+      <aside class="sidebar">
+        <p class="sidebar-kicker">RUANG PEMBELI</p>
+        <nav class="nav" aria-label="Menu pembeli">
+          <a href="dashboard.html">▦ Dashboard</a>
+          <a href="../public/topup.html">⚡ Top Up Game</a>
+          <a href="topup-orders.html">🧾 Riwayat Top Up</a>
+          <a href="stores.html">🏬 Toko Pilihan</a>
+          <a href="../public/cart.html">🛒 Keranjang <span class="count-pill" id="cart-count">0</span></a>
+          <a class="active" href="wishlist.html">♡ Wishlist <span class="count-pill coral" id="wishlist-count">0</span></a>
+          <a href="orders.html">📦 Pesanan Saya</a>
+          <a href="game-library.html">🎮 Game Saya</a>
+          <a href="game-keys.html">🔑 Game Key</a>
+          <a href="profile.html">👤 Profil</a>
+          <a href="#" onclick="logout(); return false;">↪ Logout</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">DISIMPAN UNTUK NANTI</p>
+            <h1>Wishlist Saya</h1>
+            <p class="lede">Game yang ingin kamu mainkan, dikumpulkan di satu tempat.</p>
+          </div>
+          <a class="button" href="../public/games.html">Cari Game Lainnya</a>
+        </header>
+
+        <section class="toolbar">
+          <label class="search">
+            <span>🔍</span>
+            <input id="wishlist-search" type="search" placeholder="Cari game atau toko...">
+          </label>
+          <select id="wishlist-sort" aria-label="Urutkan wishlist">
+            <option value="newest">Terbaru disimpan</option>
+            <option value="oldest">Paling lama disimpan</option>
+            <option value="price_asc">Harga terendah</option>
+            <option value="price_desc">Harga tertinggi</option>
+            <option value="name_asc">Nama A-Z</option>
+          </select>
+          <select id="wishlist-filter" aria-label="Filter wishlist">
+            <option value="all">Semua game</option>
+            <option value="available">Tersedia</option>
+            <option value="unavailable">Tidak tersedia</option>
+            <option value="owned">Sudah dimiliki</option>
+            <option value="unowned">Belum dimiliki</option>
+          </select>
+        </section>
+
+        <p id="wishlist-message" class="message" role="status"></p>
+        <div id="wishlist-loading" class="state">Memuat wishlist...</div>
+        <section id="wishlist-grid" class="wishlist-grid" hidden></section>
+        <section id="wishlist-empty" class="empty-state" hidden>
+          <div class="empty-mark">♡</div>
+          <h2>Wishlist masih kosong</h2>
+          <p>Simpan game favoritmu di sini agar mudah ditemukan lagi.</p>
+          <a class="button" href="../public/games.html">Jelajahi Game</a>
+        </section>
+        <div class="pagination">
+          <button class="button secondary" id="previous-page" type="button">Sebelumnya</button>
+          <span id="page-label">Halaman 1</span>
+          <button class="button secondary" id="next-page" type="button">Berikutnya</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/marketplace-header.js"></script>
+  <script src="../../assets/js/wishlist.js"></script>
+</body>
+</html>

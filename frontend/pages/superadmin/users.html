@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Pengguna | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/superadmin-dashboard.css">
+  <link rel="stylesheet" href="../../assets/css/superadmin-users.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div><a class="brand" href="../../index.html"><span class="brand-mark">G</span> GameHub</a><p class="sidebar-label">GAME MARKETPLACE</p></div>
+      <nav class="side-nav" aria-label="Navigasi superadmin">
+        <a href="dashboard.html"><span>▦</span> Dashboard</a>
+        <a href="tenants.html"><span>▣</span> Toko</a>
+        <a class="active" href="users.html"><span>♙</span> Pengguna</a>
+        <a href="categories.html"><span>◈</span> Kategori</a>
+        <a href="games.html"><span>◉</span> Game</a>
+        <a href="orders.html"><span>↗</span> Transaksi</a>
+        <a href="reports.html"><span>▤</span> Laporan</a>
+      </nav>
+      <div class="sidebar-footer"><button class="logout-link" type="button" onclick="logout()"><span>↪</span> Logout</button><small>SUPERADMIN<br>Platform control center</small></div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar"><button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu">☰</button><div><small class="breadcrumb">Workspace / Pengguna</small><h1>Manajemen Pengguna</h1></div><div class="profile"><span class="avatar" id="avatar">S</span><div><strong id="user-name">-</strong><small>Superadmin</small></div></div></header>
+      <main class="content">
+        <section class="page-heading"><div><p class="eyebrow">ACCESS CONTROL</p><h2>Pengguna marketplace</h2><p class="muted">Kelola admin utama, admin toko, dan pembeli marketplace.</p></div><button class="button button-primary" id="open-create" type="button">+ Tambah Pengguna</button></section>
+        <div id="page-message" class="dashboard-message" role="status"></div>
+        <section class="panel filters-panel"><div class="search-box"><span>⌕</span><input id="search" type="search" placeholder="Cari nama, email, atau nomor telepon"></div><select id="role-filter" aria-label="Filter peran"><option value="">Semua Peran</option><option value="SUPERADMIN">Admin Utama</option><option value="STORE_ADMIN">Admin Toko</option><option value="CUSTOMER">Pembeli</option></select><select id="status-filter" aria-label="Filter status"><option value="">Semua Status</option><option value="ACTIVE">ACTIVE</option><option value="INACTIVE">INACTIVE</option><option value="SUSPENDED">SUSPENDED</option></select><button class="button button-ghost" id="reset-filters" type="button">Reset</button></section>
+        <section class="panel table-panel users-table-panel"><div class="panel-heading"><div><p class="eyebrow">DIRECTORY</p><h3>Daftar Pengguna</h3></div><span id="result-count" class="result-count">0 pengguna</span></div><div class="table-wrap"><table><thead><tr><th>Pengguna</th><th>Role</th><th>Status</th><th>Toko</th><th>Dibuat</th><th>Aksi</th></tr></thead><tbody id="user-list"><tr><td colspan="6" class="loading">Memuat data...</td></tr></tbody></table></div><div class="pagination"><button class="button button-ghost" id="previous-page" type="button">&larr; Sebelumnya</button><span id="page-label">Halaman 1</span><button class="button button-ghost" id="next-page" type="button">Berikutnya &rarr;</button></div></section>
+      </main>
+    </div>
+  </div>
+  <dialog id="user-dialog"><form method="dialog" id="user-form" class="modal-form"><div class="modal-heading"><div><p class="eyebrow" id="modal-eyebrow">NEW ACCOUNT</p><h2 id="modal-title">Tambah Pengguna</h2></div><button class="close-modal" value="cancel" aria-label="Tutup">&times;</button></div><input type="hidden" id="user-id"><label class="field"><span>Nama</span><input id="user-name-input" required maxlength="120"></label><label class="field"><span>Email</span><input id="user-email-input" type="email" required maxlength="191"></label><label class="field" id="password-field"><span>Password</span><input id="user-password-input" type="password" minlength="6" autocomplete="new-password"></label><label class="field"><span>Nomor telepon</span><input id="user-phone-input" maxlength="30"></label><label class="field"><span>Peran</span><select id="user-role-input" required><option value="CUSTOMER">Pembeli</option><option value="STORE_ADMIN">Admin Toko</option><option value="SUPERADMIN">Admin Utama</option></select></label><label class="field" id="tenant-field"><span>Toko</span><select id="user-tenant-input"><option value="">Pilih toko</option></select></label><p id="modal-message" class="form-message"></p><div class="modal-actions"><button class="button button-ghost" value="cancel">Batal</button><button class="button button-primary" value="default" id="save-user">Simpan</button></div></form></dialog>
+  <dialog id="detail-dialog"><section class="modal-form"><div class="modal-heading"><div><p class="eyebrow">PROFILE</p><h2>Detail Pengguna</h2></div><button class="close-modal" type="button" onclick="document.querySelector('#detail-dialog').close()">&times;</button></div><div id="detail-content" class="detail-content"></div><div class="modal-actions"><button class="button button-ghost" type="button" onclick="document.querySelector('#detail-dialog').close()">Tutup</button></div></section></dialog>
+  <dialog id="password-dialog"><form method="dialog" id="password-form" class="modal-form"><div class="modal-heading"><div><p class="eyebrow">SECURITY</p><h2>Ubah Password</h2></div><button class="close-modal" value="cancel">&times;</button></div><input type="hidden" id="password-user-id"><p class="muted" id="password-user-label"></p><label class="field"><span>Password baru</span><input id="new-password" type="password" minlength="6" required autocomplete="new-password"></label><p id="password-message" class="form-message"></p><div class="modal-actions"><button class="button button-ghost" value="cancel">Batal</button><button class="button button-primary" value="default">Ubah Password</button></div></form></dialog>
+  <script src="../../assets/js/api.js"></script><script src="../../assets/js/auth.js"></script><script src="../../assets/js/superadmin-users.js"></script>
+</body>
+</html>

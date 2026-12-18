@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Keamanan &amp; Pemulihan Basis Data | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/games.css">
+  <style>
+    .sec-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:20px; }
+    .sec-card { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; }
+    .sec-card small { color:var(--muted); display:block; font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+    .sec-card strong { display:block; margin-top:6px; font-size:20px; color:var(--cyan); }
+    .sec-card p { margin:6px 0 0; font-size:12px; color:var(--muted); line-height:1.45; }
+    .section-gap { margin-top:22px; }
+    .inline-form { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .inline-form input { padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:#101722; color:var(--text); min-width:220px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div>
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span> GameHub</a>
+        <p class="sidebar-label">GAME MARKETPLACE</p>
+      </div>
+      <nav class="side-nav" aria-label="Navigasi superadmin">
+        <a href="dashboard.html"><span>▦</span> Dashboard</a>
+        <a href="tenants.html"><span>▣</span> Toko</a>
+        <a href="users.html"><span>♙</span> Pengguna</a>
+        <a href="categories.html"><span>◈</span> Kategori</a>
+        <a href="games.html"><span>◉</span> Game</a>
+        <a href="topup.html"><span>⚡</span> Top Up</a>
+        <a href="reviews.html"><span>★</span> Review</a>
+        <a href="orders.html"><span>↗</span> Transaksi</a>
+        <a href="reports.html"><span>▤</span> Laporan</a>
+        <a class="active" href="security-backup.html"><span>🛡</span> Keamanan &amp; Backup</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="logout-link" type="button" onclick="logout()"><span>↪</span> Logout</button>
+        <small>SUPERADMIN<br>Security &amp; Recovery Center</small>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button">☰</button>
+        <div>
+          <small class="breadcrumb">Workspace / Keamanan &amp; Pemulihan</small>
+          <h1>Keamanan &amp; Pemulihan Basis Data</h1>
+        </div>
+        <div class="profile">
+          <span class="avatar" id="avatar">S</span>
+          <div><strong id="user-name">-</strong><small>Superadmin</small></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow">SECURITY &amp; DISASTER RECOVERY</p>
+            <h2>Backup, Restore &amp; Audit Keamanan</h2>
+            <p class="muted">Buat snapshot SQL lengkap, pulihkan basis data, dan pantau audit log aktivitas sistem.</p>
+          </div>
+          <div class="inline-form">
+            <input id="backup-label" type="text" maxlength="24" placeholder="Label opsional (mis: pra-uas)">
+            <button class="button button-primary" id="create-backup-btn" type="button">+ Buat Backup SQL</button>
+          </div>
+        </section>
+
+        <div id="message" class="message"></div>
+
+        <section class="sec-grid">
+          <article class="sec-card">
+            <small>Autentikasi &amp; Password</small>
+            <strong>JWT + Bcrypt</strong>
+            <p>Token bertanda tangan HMAC-SHA256 &amp; hashing password bcrypt 10 rounds.</p>
+          </article>
+          <article class="sec-card">
+            <small>Kontrol Akses &amp; Tenant</small>
+            <strong>RBAC + Multi-Tenant</strong>
+            <p>Middleware role &amp; resolusi tenant_id dari tabel tenant_users (anti-IDOR).</p>
+          </article>
+          <article class="sec-card">
+            <small>Proteksi SQL &amp; Transaksi</small>
+            <strong>Prepared + ACID</strong>
+            <p>Parameterized query mysql2, locking FOR UPDATE, dan rollback otomatis.</p>
+          </article>
+          <article class="sec-card">
+            <small>Objek Basis Data Aktif</small>
+            <strong id="db-objects-count">-</strong>
+            <p id="db-name-label">Database: game_marketplace</p>
+          </article>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h3>Snapshot Backup Basis Data (.sql)</h3>
+            <span class="result" id="backup-count">0 file</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama File Snapshot</th>
+                  <th>Ukuran</th>
+                  <th>Waktu Dibuat</th>
+                  <th>Aksi Pemulihan</th>
+                </tr>
+              </thead>
+              <tbody id="backups-body">
+                <tr><td colspan="4" class="loading">Memuat daftar backup...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel section-gap">
+          <div class="panel-heading">
+            <h3>Audit Log Aktivitas Sistem</h3>
+            <span class="result" id="audit-count">0 log</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Pengguna</th>
+                  <th>Aksi</th>
+                  <th>Entitas</th>
+                  <th>Deskripsi</th>
+                </tr>
+              </thead>
+              <tbody id="audit-logs-body">
+                <tr><td colspan="5" class="loading">Memuat audit log...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel section-gap">
+          <div class="panel-heading">
+            <h3>Ringkasan Tabel &amp; View Basis Data</h3>
+            <span class="result" id="tables-count">0 objek</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Tabel / View</th>
+                  <th>Tipe</th>
+                  <th>Engine</th>
+                  <th>Perkiraan Baris</th>
+                  <th>Ukuran</th>
+                </tr>
+              </thead>
+              <tbody id="db-tables-body">
+                <tr><td colspan="5" class="loading">Memuat struktur basis data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/superadmin-backup.js"></script>
+</body>
+</html>

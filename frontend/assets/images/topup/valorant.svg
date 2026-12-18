@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Valorant">
+  <defs>
+    <linearGradient id="val-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff4655"/>
+      <stop offset="100%" stop-color="#d62839"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="44" fill="url(#val-bg)"/>
+  <path d="M52 68c0-3 3.7-4.5 5.8-2.3l74.5 89.2c1.2 1.4.2 3.6-1.7 3.6H84.4c-2.2 0-4.3-1-5.6-2.7L53.4 123c-.9-1.2-1.4-2.6-1.4-4.1V68z" fill="#0f1923"/>
+  <path d="M204 68c0-3-3.7-4.5-5.8-2.3l-46.8 56c-1.2 1.4-.2 3.6 1.7 3.6h45.5c2.2 0 4.3-1 5.4-2.8V68z" fill="#0f1923"/>
+  <text x="128" y="212" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="26" letter-spacing="2.5">VALORANT</text>
+</svg>

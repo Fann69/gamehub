@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Berjualan di GameHub | Jadi Juragan Digital</title>
+  <link rel="stylesheet" href="../../assets/css/public-marketplace.css">
+  <link rel="stylesheet" href="../../assets/css/marketplace-menus.css">
+  <style>
+    .seller-hero {
+      background: linear-gradient(135deg, #0b2152 0%, #1745a3 55%, #2563eb 100%);
+      color: #ffffff;
+      padding: 52px 0 60px;
+    }
+    .seller-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .seller-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .seller-hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.8px;
+    }
+    .seller-hero h1 em {
+      color: #fbbf24;
+      font-style: normal;
+    }
+    .seller-hero p {
+      margin: 0 0 22px;
+      color: #dbeafe;
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 560px;
+    }
+    .hero-benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .hero-benefit-card {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .hero-benefit-card span { font-size: 22px; display: block; margin-bottom: 6px; }
+    .hero-benefit-card strong { display: block; font-size: 13px; margin-bottom: 4px; }
+    .hero-benefit-card small { font-size: 11.5px; color: #dbeafe; line-height: 1.4; display: block; }
+
+    .seller-form-card {
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(11, 33, 82, 0.35);
+    }
+    .seller-form-card h2 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+    .seller-form-card .sub { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .s-field { display: block; margin-bottom: 12px; }
+    .s-field span { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; color: var(--ink); }
+    .s-field input, .s-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .s-field input:focus, .s-field textarea:focus { outline: 2px solid #93c5fd; background: #fff; }
+    .s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .seller-submit-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 0;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .seller-submit-btn:hover { background: #1d4ed8; }
+    .seller-submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .seller-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+    }
+    .seller-msg.show { display: block; background: #dcfce7; color: #166534; }
+    .seller-msg.error { display: block; background: #fee2e2; color: #991b1b; }
+
+    .steps-section { padding: 48px 0 64px; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+    .why-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .why-num {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--blue-700);
+      color: #ffffff;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .why-card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+    .why-card p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    @media (max-width: 960px) {
+      .seller-hero-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .hero-benefits, .s-grid, .steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="trust-rating">
+          <span class="rating-label">Tokoku GameHub</span>
+          <span>4.9 / 5</span>
+          <span class="rating-stars">★★★★★</span>
+          <span>Marketplace Khusus Produk Digital</span>
+        </div>
+        <div class="utility-links">
+          <a href="../../index.html">Beranda</a>
+          <a href="topup.html">⚡ Top Up Game</a>
+          <a href="games.html">Katalog Game</a>
+          <span class="locale-pill">ID · IDR</span>
+        </div>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Diamond, Publisher, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="cart-btn" href="cart.html">🛒 <span class="cart-text">Keranjang</span> <span class="cart-badge" id="cart-count">0</span></a>
+          <a class="login-btn" id="header-auth-btn" href="../auth/login.html">Masuk</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="seller-hero">
+    <div class="container seller-hero-grid">
+      <div>
+        <span class="seller-tag">🚀 Saatnya Jadi #JuraganDigital</span>
+        <h1>Yuk mulai jualan dan jadi <em>Juragan Digital!</em></h1>
+        <p>Buka toko gratis di GameHub dalam 1 menit. Jual Game Key original dan paket Top Up Diamond untuk ribuan gamer dengan proteksi Trade Guard dan pencatatan order otomatis.</p>
+        <div class="hero-benefits">
+          <div class="hero-benefit-card">
+            <span>🎮</span>
+            <strong>Khusus Produk Digital</strong>
+            <small>Jual Game Key Steam/PC/Console &amp; Top Up MLBB, Free Fire, Genshin, Valorant.</small>
+          </div>
+          <div class="hero-benefit-card">
+            <span>🛡️</span>
+            <strong>Transaksi Aman</strong>
+            <small>Sistem isolasi multi-tenant, verifikasi pembayaran jelas, dan riwayat log terjaga.</small>
+          </div>
+          <div class="hero-benefit-card">
+            <span>⚡</span>
+            <strong>Dashboard Lengkap</strong>
+            <small>Kelola stok key massal, paket top up, order masuk, ulasan, dan laporan penjualan.</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="seller-form-card" id="seller-form-card">
+        <h2 id="form-heading">Daftar Jadi Penjual</h2>
+        <p class="sub" id="form-subheading">Isi detail toko kamu untuk langsung mulai berjualan di GameHub.</p>
+
+        <div id="already-seller-box" hidden style="padding:14px;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;margin-bottom:12px;">
+          <strong style="color:#1745a3">Akun Anda sudah menjadi Penjual!</strong>
+          <p style="margin:6px 0 12px;font-size:13px;color:#334155">Langsung kelola Game Key, Paket Top Up, dan Pesanan di Dashboard Toko Anda.</p>
+          <a class="seller-submit-btn" style="display:block;text-align:center" href="../admin/dashboard.html">Buka Dashboard Toko →</a>
+        </div>
+
+        <form id="seller-onboarding-form">
+          <div id="new-account-fields">
+            <div class="s-grid">
+              <label class="s-field"><span>Nama Pemilik</span><input type="text" name="name" id="seller-name" placeholder="Nama lengkap"></label>
+              <label class="s-field"><span>No. HP / WhatsApp</span><input type="tel" name="phone" id="seller-phone" placeholder="08xxxxxxxxxx"></label>
+            </div>
+            <div class="s-grid">
+              <label class="s-field"><span>Email Login</span><input type="email" name="email" id="seller-email" placeholder="toko@email.com"></label>
+              <label class="s-field"><span>Password (min. 6)</span><input type="password" name="password" id="seller-password" minlength="6" placeholder="••••••"></label>
+            </div>
+          </div>
+
+          <label class="s-field"><span>Nama Toko *</span><input type="text" name="store_name" id="store-name" required minlength="3" maxlength="150" placeholder="Contoh: Garuda Digital Store"></label>
+          <div class="s-grid">
+            <label class="s-field"><span>Kota / Alamat</span><input type="text" name="address" id="store-address" placeholder="Contoh: Jakarta, Indonesia"></label>
+            <label class="s-field"><span>No. Kontak Toko</span><input type="text" name="store_phone" id="store-phone" placeholder="08xxxxxxxxxx"></label>
+          </div>
+          <label class="s-field"><span>Deskripsi Singkat Toko</span><textarea name="description" id="store-desc" rows="2" placeholder="Jual game key original &amp; top up proses instan 1-5 menit."></textarea></label>
+
+          <button class="seller-submit-btn" id="seller-submit-btn" type="submit">🏪 Buka Toko &amp; Mulai Jualan</button>
+          <div id="seller-msg" class="seller-msg" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps-section container">
+    <p class="eyebrow">CARA KERJA PENJUAL</p>
+    <h2 style="margin:0;font-size:26px;font-weight:800">4 Langkah Mudah Berjualan di GameHub</h2>
+    <div class="steps-grid">
+      <article class="why-card">
+        <span class="why-num">1</span>
+        <h3>Buka Toko Gratis</h3>
+        <p>Aktifkan toko digitalmu langsung dari akun pembeli atau daftar akun penjual baru dalam hitungan detik.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">2</span>
+        <h3>Upload Produk &amp; Paket</h3>
+        <p>Tambahkan katalog Game Key (termasuk import lisensi massal) serta paket nominal Top Up Game.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">3</span>
+        <h3>Terima &amp; Verifikasi Order</h3>
+        <p>Pantau notifikasi order baru secara real-time, cek konfirmasi pembayaran pembeli, lalu proses pesanan.</p>
+      </article>
+      <article class="why-card">
+        <span class="why-num">4</span>
+        <h3>Key Terkirim Otomatis</h3>
+        <p>Begitu pembayaran disetujui, Game Key langsung terkirim aman ke akun pembeli dan pendapatan tercatat di dashboard.</p>
+      </article>
+    </div>
+  </section>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/marketplace-header.js"></script>
+  <script src="../../assets/js/berjualan.js"></script>
+</body>
+</html>

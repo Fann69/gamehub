@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GameHub adalah marketplace game key digital terpercaya dengan banyak toko pilihan, Flash Sale, Trade Guard, dan pengiriman instan.">
+  <title>GameHub | Marketplace Game Key Digital Multi-Tenant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/marketplace-menus.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="trust-rating">
+          <span class="rating-label">Terpercaya</span>
+          <span class="rating-score">4.9 out of 5</span>
+          <span class="rating-stars" aria-label="Rating 4.9 dari 5">★★★★★</span>
+          <span class="rating-source">Trade Guard Verified</span>
+        </div>
+        <div class="utility-links">
+          <a href="#cara-belanja">Cara Belanja</a>
+          <a href="#trade-guard">Bantuan</a>
+          <a href="pages/customer/stores.html">Toko Pilihan</a>
+          <span class="locale-pill"><span class="flag-id" aria-hidden="true"></span> ID · IDR | ID</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="#home" aria-label="GameHub Home">
+          <span class="brand-mark">G</span>
+          <span class="brand-text">gamehub</span>
+        </a>
+
+        <div class="search-cluster">
+          <form class="search-form" id="hero-search-form" action="pages/public/games.html" method="get">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              name="search"
+              id="hero-search-input"
+              placeholder="Cari Game, Genre, Publisher, atau Toko..."
+              autocomplete="off"
+              aria-label="Cari game di GameHub"
+            >
+            <button type="submit" class="enter-btn">ENTER ↵</button>
+          </form>
+          <div class="quick-tags" id="quick-tags" aria-label="Pencarian populer">
+            <a class="quick-tag" href="pages/public/topup.html?game=mobile-legends">Top Up MLBB</a>
+            <a class="quick-tag" href="pages/public/topup.html?game=free-fire">Top Up Free Fire</a>
+            <a class="quick-tag" href="pages/public/topup.html?game=genshin-impact">Genshin Impact</a>
+            <a class="quick-tag" href="pages/public/topup.html?game=valorant">Top Up Valorant</a>
+            <a class="quick-tag" href="pages/public/topup.html?game=roblox">Robux Roblox</a>
+            <a class="quick-tag" href="pages/public/games.html?search=Minecraft">Minecraft</a>
+            <a class="quick-tag" href="pages/public/games.html?search=Cyberpunk">Cyberpunk 2077</a>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a class="icon-btn" href="pages/customer/wishlist.html" title="Wishlist" aria-label="Wishlist">
+            <span aria-hidden="true">♡</span>
+            <span class="icon-badge" id="header-wishlist-count">0</span>
+          </a>
+          <a class="icon-btn" href="pages/customer/notifications.html" title="Notifikasi" aria-label="Notifikasi">
+            <span aria-hidden="true">🔔</span>
+            <span class="icon-badge" id="header-notif-count">0</span>
+          </a>
+          <a class="cart-btn" href="pages/public/cart.html" aria-label="Keranjang belanja">
+            <span aria-hidden="true">🛒</span>
+            <span class="cart-text">Keranjang</span>
+            <span class="cart-badge" id="header-cart-count">0</span>
+          </a>
+          <span class="header-divider" aria-hidden="true"></span>
+          <a class="login-btn" id="header-auth-btn" href="pages/auth/login.html">Masuk</a>
+          <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="category-bar" aria-label="Navigasi kategori">
+      <div class="container category-bar-inner">
+        <div class="category-dropdown-wrap">
+          <button class="category-trigger" id="category-trigger" type="button" aria-expanded="false">
+            <span class="grid-ico" aria-hidden="true">⊞</span>
+            <span>Kategori</span>
+          </button>
+          <div class="category-dropdown" id="category-dropdown" hidden>
+            <a href="pages/public/games.html">Semua Game</a>
+          </div>
+        </div>
+
+        <div class="category-links nav-links" id="category-bar-links">
+          <a href="pages/public/topup.html">⚡ Top Up Game</a>
+          <a href="pages/public/games.html">Semua Game</a>
+          <a href="pages/public/games.html?category_id=1">Action</a>
+          <a href="pages/public/games.html?category_id=2">Adventure</a>
+          <a href="pages/public/games.html?category_id=3">RPG</a>
+          <a href="pages/public/games.html?category_id=4">Sports</a>
+          <a href="pages/public/games.html?category_id=5">Simulation</a>
+          <a href="pages/public/games.html?category_id=6">Strategy</a>
+          <a href="pages/public/games.html?category_id=7">Horror</a>
+          <a href="pages/customer/stores.html">Toko Pilihan</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div id="home-toast" class="home-toast" hidden aria-live="polite"></div>
+
+  <main>
+    <section class="hero-showcase" id="home">
+      <div class="hero-bg-decor" aria-hidden="true"></div>
+      <div class="container">
+        <div class="promo-grid" id="hero-promo-grid">
+          <article class="promo-card">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/library_600x900_2x.jpg" alt="Cyberpunk 2077">
+            <div class="promo-overlay">
+              <div class="promo-top">
+                <span class="promo-store">Digital Game Store</span>
+                <h3>Cyberpunk 2077</h3>
+              </div>
+              <div class="promo-bottom">
+                <span class="promo-badge">Special Event</span>
+                <a class="promo-cta" href="pages/public/games.html?search=Cyberpunk">Explore</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="promo-card">
+            <img src="https://images.igdb.com/igdb/image/upload/t_cover_big/co49x5.jpg" alt="Minecraft">
+            <div class="promo-overlay">
+              <div class="promo-top">
+                <span class="promo-store">Nusantara Games</span>
+                <h3>Minecraft</h3>
+              </div>
+              <div class="promo-bottom">
+                <span class="promo-badge">Diskon 10%</span>
+                <a class="promo-cta" href="pages/public/games.html?search=Minecraft">Cek Sekarang!</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="promo-card">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2322010/library_600x900_2x.jpg" alt="God of War Ragnarok">
+            <div class="promo-overlay">
+              <div class="promo-top">
+                <span class="promo-store">Lampung Game Shop</span>
+                <h3>God of War Ragnarok</h3>
+              </div>
+              <div class="promo-bottom">
+                <span class="promo-badge">Best Seller</span>
+                <a class="promo-cta" href="pages/public/games.html?search=God%20of%20War">Beli Key</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="promo-card">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2669320/library_600x900_2x.jpg" alt="EA Sports FC 25">
+            <div class="promo-overlay">
+              <div class="promo-top">
+                <span class="promo-store">Digital Game Store</span>
+                <h3>EA Sports FC 25</h3>
+              </div>
+              <div class="promo-bottom">
+                <span class="promo-badge">Diskon 15%</span>
+                <a class="promo-cta" href="pages/public/games.html?search=FC%2025">Beli Sekarang!</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="trust-strip" id="trust-strip">
+        <div class="container trust-strip-inner">
+          <div class="trust-item"><span class="trust-ico">🛡️</span><span>Transaksi Aman</span></div>
+          <div class="trust-item"><span class="trust-ico">💳</span><span>Garansi Uang Kembali</span></div>
+          <div class="trust-item"><span class="trust-ico">⚡</span><span>Pengiriman Key Instan</span></div>
+          <div class="trust-item"><span class="trust-ico">🎧</span><span>Bantuan Customer Care 24/7</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="icon-strip-band" aria-label="Shortcut kategori produk">
+      <div class="container icon-strip-grid">
+        <a class="icon-strip-item" href="pages/public/topup.html">
+          <div class="strip-badge-box"><img src="assets/images/topup/topup-diamond.svg" alt=""></div>
+          <span>Top Up</span>
+        </a>
+        <a class="icon-strip-item" href="pages/public/games.html">
+          <div class="strip-badge-box"><span class="strip-tag-new">Baru</span>🎮</div>
+          <span>Game Key</span>
+        </a>
+        <a class="icon-strip-item" href="pages/public/topup.html?game=roblox">
+          <div class="strip-badge-box">🧱</div>
+          <span>Roblox</span>
+        </a>
+        <a class="icon-strip-item" href="pages/public/topup.html?game=steam-wallet-idr">
+          <div class="strip-badge-box">🎟️</div>
+          <span>Steam Wallet</span>
+        </a>
+        <a class="icon-strip-item" href="pages/public/topup.html?game=mobile-legends">
+          <div class="strip-badge-box">💎</div>
+          <span>Diamonds</span>
+        </a>
+        <a class="icon-strip-item" href="pages/public/games.html?category_id=1">
+          <div class="strip-badge-box">⚔️</div>
+          <span>Game Action</span>
+        </a>
+        <a class="icon-strip-item" href="pages/public/games.html?category_id=3">
+          <div class="strip-badge-box">🐉</div>
+          <span>Game RPG</span>
+        </a>
+        <a class="icon-strip-item" href="pages/public/games.html?category_id=5">
+          <div class="strip-badge-box">🏙️</div>
+          <span>Simulasi</span>
+        </a>
+        <a class="icon-strip-item" href="pages/customer/stores.html">
+          <div class="strip-badge-box">🏬</div>
+          <span>Toko Pilihan</span>
+        </a>
+        <a class="icon-strip-item" href="pages/public/berjualan.html">
+          <div class="strip-badge-box">🏪</div>
+          <span>Mulai Jualan</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="mkt-section container" id="topup-games-section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">⚡ PENGIRIMAN INSTAN MULTI-TOKO</p>
+          <h2 class="title-with-icon"><img class="section-title-icon" src="assets/images/topup/topup-diamond.svg" alt="">Top Up Game Populer</h2>
+        </div>
+        <a class="section-more" href="pages/public/topup.html">Buka semua Top Up →</a>
+      </div>
+      <div class="topup-home-grid" id="home-topup-grid">
+        <div class="loading-box">Memuat layanan Top Up Game...</div>
+      </div>
+    </section>
+
+    <section class="mkt-section container" id="popular-tiles-section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">AKSES CEPAT</p>
+          <h2>Game Populer</h2>
+        </div>
+        <a class="section-more" href="pages/public/games.html">Lihat semua →</a>
+      </div>
+      <div class="quick-game-tiles" id="quick-game-tiles">
+        <div class="loading-box">Memuat game populer...</div>
+      </div>
+    </section>
+
+    <section class="promo-band" id="flash-sale">
+      <div class="container">
+        <div class="section-head flash-head">
+          <div class="flash-title-group">
+            <div>
+              <p class="section-eyebrow">⚡ PENAWARAN TERBATAS</p>
+              <h2>Flash Sale &amp; Promo Game</h2>
+            </div>
+            <div class="countdown-box" aria-label="Waktu promo tersisa">
+              <span>Berakhir dalam</span>
+              <strong id="flash-countdown">04 : 18 : 52</strong>
+            </div>
+          </div>
+          <a class="section-more" href="pages/public/games.html?sort=newest">Lihat semua promo →</a>
+        </div>
+        <div class="promo-product-grid" id="home-promo-games">
+          <div class="loading-box">Memuat promo spesial...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mkt-section container" id="categories-section">
+      <div class="section-head">
+        <div>
+          <p class="section-eyebrow">TELUSURI GENRE</p>
+          <h2>Kategori Game</h2>
+        </div>
+        <a class="section-more" href="pages/public/games.html">Semua kategori →</a>
+      </div>
+      <div class="category-cards" id="home-categories">
+        <a class="cat-card" href="pages/public/games.html?category_id=1"><span class="cat-ico">⚔️</span><strong>Action</strong><small>Aksi &amp; tantangan cepat</small></a>
+        <a class="cat-card" href="pages/public/games.html?category_id=3"><span class="cat-ico">🐉</span><strong>RPG</strong><small>Petualangan dunia luas</small></a>
+        <a class="cat-card" href="pages/public/games.html?category_id=4"><span class="cat-ico">⚽</span><strong>Sports</strong><small>Kompetisi olahraga seru</small></a>
+        <a class="cat-card" href="pages/public/games.html?category_id=6"><span class="cat-ico">♟️</span><strong>Strategy</strong><small>Taktik &amp; manajemen</small></a>
+        <a class="cat-card" href="pages/public/games.html?category_id=7"><span class="cat-ico">👻</span><strong>Horror</strong><small>Survival menegangkan</small></a>
+        <a class="cat-card" href="pages/public/games.html?category_id=5"><span class="cat-ico">🏙️</span><strong>Simulation</strong><small>Bangun &amp; kelola dunia</small></a>
+      </div>
+    </section>
+
+    <section class="mkt-section container" id="games">
+      <div class="section-head catalog-head">
+        <div>
+          <p class="section-eyebrow">KATALOG MARKETPLACE</p>
+          <h2>Rekomendasi Untukmu</h2>
+        </div>
+        <div class="filter-tabs" id="home-filter-tabs" role="tablist" aria-label="Filter rekomendasi game">
+          <button class="tab-btn active" type="button" data-tab="all">Semua</button>
+          <button class="tab-btn" type="button" data-tab="discount">Diskon Promo</button>
+          <button class="tab-btn" type="button" data-tab="cheapest">Termurah</button>
+          <button class="tab-btn" type="button" data-tab="top">Rating Tertinggi</button>
+        </div>
+      </div>
+      <div class="product-grid" id="home-games-grid">
+        <div class="loading-box">Memuat katalog game terbaru...</div>
+      </div>
+    </section>
+
+    <section class="guide-band" id="cara-belanja">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">MUDAH &amp; CEPAT</p>
+            <h2>Cara Belanja di GameHub</h2>
+          </div>
+          <span class="trade-badge" id="trade-guard">🛡️ Dilindungi Trade Guard 100%</span>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="step-num">1</span>
+            <h3>Pilih Game &amp; Toko</h3>
+            <p>Cari game digital favoritmu, bandingkan harga antar toko, lalu cek stok &amp; rating ulasan.</p>
+          </article>
+          <article class="guide-card">
+            <span class="step-num">2</span>
+            <h3>Checkout &amp; Bayar</h3>
+            <p>Bayar dengan metode QRIS, Transfer Bank (BCA, BRI, BNI, Mandiri), atau E-Wallet pilihanmu.</p>
+          </article>
+          <article class="guide-card">
+            <span class="step-num">3</span>
+            <h3>Terima Game Key</h3>
+            <p>Setelah pembayaran terkonfirmasi, game key resmi langsung muncul di halaman Pesanan &amp; Library.</p>
+          </article>
+          <article class="guide-card">
+            <span class="step-num">4</span>
+            <h3>Garansi Anti-Gagal</h3>
+            <p>Dana dilindungi sistem Trade Guard. Jika transaksi gagal, game key otomatis aman dan dana terlindungi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="stores-band" id="stores">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-eyebrow">PARTNER RESMI MARKETPLACE</p>
+            <h2>Toko Pilihan Terverifikasi</h2>
+          </div>
+          <a class="section-more" href="pages/customer/stores.html">Lihat semua toko →</a>
+        </div>
+        <div class="store-grid" id="home-stores-grid">
+          <div class="loading-box">Memuat daftar toko...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#home"><span class="brand-mark">G</span><span class="brand-text">gamehub</span></a>
+        <p>Marketplace game key digital multi-tenant dengan transaksi aman, banyak toko pilihan, dan pengiriman instan.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <a href="pages/public/topup.html">Top Up Game</a>
+        <a href="pages/public/games.html">Katalog Game</a>
+        <a href="pages/customer/stores.html">Toko Pilihan</a>
+        <a href="pages/public/cart.html">Keranjang Belanja</a>
+        <a href="pages/customer/wishlist.html">Wishlist Saya</a>
+      </div>
+      <div class="footer-col">
+        <h4>Akun &amp; Bantuan</h4>
+        <a href="pages/auth/login.html">Masuk</a>
+        <a href="pages/auth/register.html">Daftar Pembeli</a>
+        <a href="#cara-belanja">Cara Belanja</a>
+        <a href="#trade-guard">Garansi Trade Guard</a>
+      </div>
+      <div class="footer-col">
+        <h4>Status Sistem</h4>
+        <span class="api-status" id="api-status" aria-live="polite">Menghubungkan...</span>
+        <span class="copyright">© 2026 GameHub Marketplace</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/marketplace-header.js"></script>
+</body>
+</html>

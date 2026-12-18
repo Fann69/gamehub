@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/customer-portal.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="../public/games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="header-nav-link" href="../public/cart.html">Keranjang</a>
+          <a class="header-nav-link" href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-shell">
+    <div class="checkout-header">
+      <div>
+        <p class="subtext">CHECKOUT MARKETPLACE</p>
+        <h1>Checkout Pesanan</h1>
+        <p class="lede">Periksa informasi pembeli dan ringkasan item sebelum membuat pesanan.</p>
+      </div>
+      <a class="button secondary" href="../public/cart.html">&larr; Kembali ke Keranjang</a>
+    </div>
+
+    <div class="notice" id="checkout-message">Memuat preview checkout...</div>
+
+    <div class="checkout-grid">
+      <section class="panel">
+        <h2>Informasi Pembeli</h2>
+        <div class="field-grid">
+          <div>
+            <label for="customer-name">Nama</label>
+            <input id="customer-name" type="text" readonly>
+          </div>
+          <div>
+            <label for="customer-email">Email</label>
+            <input id="customer-email" type="email" readonly>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <label for="customer-phone">Nomor Telepon (Wajib diisi)</label>
+          <input id="customer-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="20">
+        </div>
+        <div class="notice" style="margin-top:14px">
+          🛡️ <strong>Dilindungi Trade Guard:</strong> Game key otomatis ter-reservasi dan dikirim langsung setelah pembayaran diverifikasi.
+        </div>
+      </section>
+
+      <aside class="panel">
+        <h2>Ringkasan Pesanan</h2>
+        <div id="checkout-items"></div>
+        <div style="margin-top:16px; border-top:1px solid var(--line); padding-top:14px;">
+          <div class="summary-item"><span>Subtotal</span><strong id="checkout-subtotal">Rp 0</strong></div>
+          <div class="summary-item"><span>Diskon</span><strong id="checkout-discount">Rp 0</strong></div>
+          <div class="summary-item" style="font-size:16px"><strong>Total</strong><strong id="checkout-total" style="color:var(--promo-orange);font-size:20px">Rp 0</strong></div>
+        </div>
+        <div class="checkout-actions">
+          <button id="create-order-button" class="button" style="width:100%;padding:13px" type="button">Buat Pesanan Sekarang</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/checkout.js"></script>
+</body>
+</html>

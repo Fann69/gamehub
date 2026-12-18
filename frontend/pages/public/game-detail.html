@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Detail Game | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/public-marketplace.css">
+  <link rel="stylesheet" href="../../assets/css/marketplace-menus.css">
+  <style>
+    .message.show { display:block; background:#dcfce7; color:#166534; padding:12px 14px; border-radius:8px; margin-bottom:14px; }
+  </style>
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="trust-rating">
+          <span class="rating-label">Terpercaya</span>
+          <span>4.9 / 5</span>
+          <span class="rating-stars">★★★★★</span>
+          <span>Dilindungi Trade Guard</span>
+        </div>
+        <div class="utility-links">
+          <a href="../../index.html">Beranda</a>
+          <a href="games.html">Katalog</a>
+          <span class="locale-pill">ID · IDR</span>
+        </div>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <form class="header-search" action="games.html" method="get">
+          <input type="search" name="search" placeholder="Cari Game, Genre, atau Toko...">
+          <button class="enter-btn" type="submit">ENTER ↵</button>
+        </form>
+        <div class="header-actions">
+          <a class="icon-btn" href="../customer/wishlist.html" title="Wishlist" aria-label="Wishlist">♡<span class="icon-badge" id="header-wishlist-count">0</span></a>
+          <a class="cart-btn" href="cart.html">🛒 <span class="cart-text">Keranjang</span> <span class="cart-badge" id="cart-count">0</span></a>
+          <a class="login-btn" id="header-auth-btn" href="../auth/login.html">Masuk</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="detail-page">
+    <nav class="breadcrumb-bar" id="detail-breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Beranda</a>
+      <span>/</span>
+      <a href="games.html">Katalog Game</a>
+      <span>/</span>
+      <span id="breadcrumb-game">Detail Game</span>
+    </nav>
+
+    <div id="message" class="message"></div>
+
+    <section class="detail-layout">
+      <article class="detail-card">
+        <div class="detail-hero">
+          <div class="detail-cover" id="game-cover">G</div>
+          <div>
+            <p class="eyebrow">GAME KEY DIGITAL · ⚡ PENGIRIMAN INSTAN</p>
+            <h1 id="game-name">Memuat game...</h1>
+            <p id="game-meta"></p>
+            <div id="game-rating" class="rating-summary"></div>
+            <div class="detail-price-box">
+              <span class="detail-old-price" id="game-old-price" hidden></span>
+              <span class="discount" id="game-discount" hidden></span>
+              <div><strong id="game-price">Rp 0</strong></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+              <button class="button btn-buy-now" id="buy-now" type="button">⚡ Beli Langsung</button>
+              <button class="button button-primary" id="add-cart" type="button">+ Keranjang</button>
+              <button class="button" id="wishlist-toggle" type="button">♡ Tambah ke Wishlist</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="store-banner-box" id="store-banner">
+          <div>
+            <strong id="store-banner-name">✓ Toko Terverifikasi</strong>
+            <div style="font-size:12px;color:#475569">Pengiriman game key otomatis setelah pembayaran dikonfirmasi</div>
+          </div>
+          <a class="button" id="store-banner-link" href="games.html">Lihat Toko →</a>
+        </div>
+
+        <div class="detail-specs" id="game-specs">
+          <div><span>Developer</span><strong id="spec-developer">-</strong></div>
+          <div><span>Publisher</span><strong id="spec-publisher">-</strong></div>
+          <div><span>Platform</span><strong id="spec-platform">-</strong></div>
+          <div><span>Stok Key</span><strong id="spec-stock">-</strong></div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 6px;font-size:15px">Deskripsi Game</h3>
+          <p id="game-description"></p>
+        </div>
+
+        <div class="trade-guard-box">
+          <strong>🛡️ Dilindungi Trade Guard GameHub</strong><br>
+          100% garansi game key valid. Dana aman sampai transaksi diverifikasi, dan key digital tersimpan otomatis di Library &amp; Pesanan kamu.
+        </div>
+      </article>
+
+      <article class="detail-card">
+        <h2>Review Customer</h2>
+        <div id="rating-breakdown"></div>
+        <div id="review-list" class="review-list"><p>Memuat review...</p></div>
+        <form id="review-form" class="review-form" hidden>
+          <h3>Tulis Review</h3>
+          <select name="rating" required>
+            <option value="">Pilih rating</option>
+            <option value="5">★★★★★ 5</option>
+            <option value="4">★★★★☆ 4</option>
+            <option value="3">★★★☆☆ 3</option>
+            <option value="2">★★☆☆☆ 2</option>
+            <option value="1">★☆☆☆☆ 1</option>
+          </select>
+          <textarea name="comment" maxlength="1000" rows="5" placeholder="Bagikan pengalamanmu (opsional)"></textarea>
+          <button class="button button-primary" type="submit">Kirim Review</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/game-detail.js"></script>
+  <script src="../../assets/js/marketplace-header.js"></script>
+</body>
+</html>

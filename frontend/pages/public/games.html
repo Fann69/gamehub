@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Katalog Game | GameHub</title>
+  <link rel="stylesheet" href="../../assets/css/public-marketplace.css">
+  <link rel="stylesheet" href="../../assets/css/marketplace-menus.css">
+</head>
+<body>
+  <header class="mkt-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="trust-rating">
+          <span class="rating-label">Terpercaya</span>
+          <span>4.9 / 5</span>
+          <span class="rating-stars">★★★★★</span>
+          <span>Katalog Resmi Multi-Tenant</span>
+        </div>
+        <div class="utility-links">
+          <a href="../../index.html">Beranda</a>
+          <a href="../customer/stores.html">Toko Pilihan</a>
+          <span class="locale-pill">ID · IDR</span>
+        </div>
+      </div>
+    </div>
+    <div class="main-bar">
+      <div class="container main-bar-inner">
+        <a class="brand" href="../../index.html"><span class="brand-mark">G</span><span>gamehub</span></a>
+        <div class="header-search">
+          <input id="header-search-input" type="search" placeholder="Cari Game, Developer, atau Publisher...">
+          <button class="enter-btn" id="header-search-btn" type="button">ENTER ↵</button>
+        </div>
+        <div class="header-actions">
+          <a class="icon-btn" href="../customer/wishlist.html" title="Wishlist" aria-label="Wishlist">♡<span class="icon-badge" id="header-wishlist-count">0</span></a>
+          <a class="icon-btn" href="../customer/notifications.html" title="Notifikasi" aria-label="Notifikasi">🔔<span class="icon-badge" id="header-notif-count">0</span></a>
+          <a class="cart-btn" href="cart.html">🛒 <span class="cart-text">Keranjang</span> <span class="cart-badge" id="cart-count">0</span></a>
+          <a class="login-btn" id="header-auth-btn" href="../auth/login.html">Masuk</a>
+        </div>
+      </div>
+    </div>
+    <nav class="category-bar" aria-label="Kategori">
+      <div class="container category-links" id="public-category-bar">
+        <a href="topup.html">⚡ Top Up Game</a>
+        <a class="active" href="games.html">Semua Game</a>
+        <a href="../customer/stores.html">Toko Pilihan</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="content">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">MARKETPLACE KATALOG</p>
+        <h1>Jelajahi Game Digital</h1>
+        <p class="muted">Temukan game key original dari berbagai toko terverifikasi di GameHub.</p>
+      </div>
+    </section>
+
+    <div id="message" class="message"></div>
+
+    <section class="panel filters">
+      <div class="search">
+        <span>🔍</span>
+        <input id="search" placeholder="Cari nama game, developer, publisher...">
+      </div>
+      <select id="category-filter">
+        <option value="">Semua Kategori</option>
+      </select>
+      <input id="platform" class="public-input" placeholder="Platform (PC, Console)">
+      <input id="min-price" class="public-input" type="number" min="0" placeholder="Harga min">
+      <input id="max-price" class="public-input" type="number" min="0" placeholder="Harga max">
+      <select id="sort">
+        <option value="newest">Terbaru</option>
+        <option value="price_asc">Harga terendah</option>
+        <option value="price_desc">Harga tertinggi</option>
+        <option value="name_asc">Nama A-Z</option>
+      </select>
+      <button class="button" id="reset-filters" type="button">Reset</button>
+    </section>
+
+    <section id="game-list" class="game-cards">
+      <div class="loading">Memuat katalog...</div>
+    </section>
+
+    <div class="pagination">
+      <button class="button" id="previous">&larr; Sebelumnya</button>
+      <span id="page-label">Halaman 1</span>
+      <button class="button" id="next">Berikutnya &rarr;</button>
+    </div>
+  </main>
+
+  <dialog id="detail-dialog">
+    <section class="modal">
+      <div class="modal-head">
+        <h2 id="detail-title">Detail Game</h2>
+        <button class="close" onclick="document.querySelector('#detail-dialog').close()">&times;</button>
+      </div>
+      <div id="detail-content" class="detail-grid"></div>
+    </section>
+  </dialog>
+
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/auth.js"></script>
+  <script src="../../assets/js/public-games.js"></script>
+  <script src="../../assets/js/marketplace-header.js"></script>
+</body>
+</html>
